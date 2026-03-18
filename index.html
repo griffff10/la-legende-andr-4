@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>André le Vaillant — Chroniques d’un héros (très) véridique</title>
+  <meta name="description" content="Site narratif immersif : les aventures du célèbre André le Vaillant — sourcil coupé en deux, manteau rouge, 10 km en 10 min, 2800 Elo, 10kk en Bitcoin (2006)." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Literata:opsz,wght@7..72,350;450;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Vibe: "Chronique épique / manuscrit moderne" — sombre, encre, cire, rouge manteau */
+      --bg0:#07060a;
+      --bg1:#0e0b12;
+      --paper:rgba(255,255,255,.06);
+      --paper2:rgba(255,255,255,.035);
+      --ink:#f4efe7;
+      --muted:rgba(244,239,231,.72);
+      --faint:rgba(244,239,231,.14);
+      --line:rgba(244,239,231,.16);
+
+      --wax:#ff3b30;          /* rouge manteau */
+      --gold:#f7c948;         /* dorure */
+      --violet:#7c4dff;       /* mythe */
+      --mint:#66ffd1;         /* techno */
+      --steel:#8aa0ff;        /* froid */
+
+      --radius-xl:28px;
+      --radius-lg:20px;
+      --radius-md:14px;
+      --shadow: 0 26px 80px rgba(0,0,0,.55);
+      --shadow2: 0 12px 40px rgba(0,0,0,.45);
+
+      --max: 1160px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--ink);
+      font-family:"Literata", ui-serif, Georgia, serif;
+      background:
+        radial-gradient(1100px 780px at 16% -10%, rgba(255,59,48,.14), transparent 55%),
+        radial-gradient(900px 700px at 90% 0%, rgba(124,77,255,.16), transparent 55%),
+        radial-gradient(980px 720px at 90% 110%, rgba(102,255,209,.10), transparent 55%),
+        radial-gradient(1100px 900px at -10% 90%, rgba(247,201,72,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    /* Grain / texture */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 2px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, transparent 1px 3px);
+      mix-blend-mode:overlay;
+      opacity:.22;
+      z-index:0;
+    }
+
+    a{ color:inherit; }
+    ::selection{ background: rgba(255,59,48,.28); }
+
+    .wrap{
+      position:relative;
+      z-index:1;
+      width:min(var(--max), calc(100% - 40px));
+      margin:0 auto;
+      padding: 22px 0 68px;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding: 12px 0 8px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 260px;
+    }
+
+    .sigil{
+      width:44px;height:44px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(18px 18px at 30% 30%, rgba(247,201,72,.9), transparent 62%),
+        radial-gradient(20px 20px at 70% 35%, rgba(124,77,255,.85), transparent 62%),
+        radial-gradient(24px 24px at 55% 80%, rgba(255,59,48,.82), transparent 62%),
+        linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+      box-shadow: 0 18px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14);
+    }
+
+    .brand h1{
+      margin:0;
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      font-size: 14px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      line-height:1.1;
+    }
+    .brand small{
+      display:block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12.5px;
+      letter-spacing:.04em;
+    }
+
+    nav{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:flex-end;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+      text-decoration:none;
+      color: rgba(244,239,231,.92);
+      font-size: 13px;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      user-select:none;
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      letter-spacing:.02em;
+    }
+    .pill:hover{ transform: translateY(-1px); background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.16); }
+    .pill:active{ transform: translateY(0) scale(.99); }
+
+    .hero{
+      margin-top: 18px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(1200px 420px at 10% 0%, rgba(255,59,48,.12), transparent 55%),
+        radial-gradient(900px 420px at 92% 10%, rgba(124,77,255,.14), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero-inner{
+      padding: clamp(18px, 3.2vw, 34px);
+      display:grid;
+      grid-template-columns: 1.25fr .9fr;
+      gap: 20px;
+      align-items:stretch;
+    }
+
+    .kicker{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      text-transform:uppercase;
+      letter-spacing:.16em;
+      font-size: 11.5px;
+      color: rgba(244,239,231,.82);
+    }
+    .kicker .seal{
+      width:10px;height:10px;border-radius:99px;
+      background: var(--wax);
+      box-shadow: 0 0 0 4px rgba(255,59,48,.14), 0 0 28px rgba(255,59,48,.22);
+    }
+
+    .title{
+      margin: 14px 0 10px;
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 0.98;
+      font-size: clamp(34px, 4.6vw, 62px);
+    }
+    .title .outline{
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(244,239,231,.55);
+      text-stroke: 1px rgba(244,239,231,.55);
+      filter: drop-shadow(0 10px 24px rgba(0,0,0,.22));
+    }
+
+    .lead{
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: clamp(14px, 1.6vw, 17px);
+      max-width: 64ch;
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 10px;
+    }
+
+    .btn{
+      border:0;
+      cursor:pointer;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      letter-spacing:.02em;
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      transition: transform .15s ease, filter .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      user-select:none;
+    }
+
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(255,59,48,.95), rgba(247,201,72,.82));
+      color:#140607;
+      box-shadow: 0 18px 44px rgba(0,0,0,.48), 0 0 0 1px rgba(255,255,255,.10) inset;
+    }
+    .btn-primary:hover{ transform: translateY(-2px); filter: saturate(1.08) contrast(1.06); }
+    .btn-primary:active{ transform: translateY(0) scale(.99); }
+
+    .btn-ghost{
+      background: rgba(255,255,255,.05);
+      color: rgba(244,239,231,.92);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+    }
+    .btn-ghost:hover{ transform: translateY(-2px); background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
+    .btn-ghost:active{ transform: translateY(0) scale(.99); }
+
+    .hero-right{
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(500px 260px at 30% 10%, rgba(255,59,48,.14), transparent 60%),
+        radial-gradient(500px 260px at 85% 30%, rgba(102,255,209,.10), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.28));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+      overflow:hidden;
+      position:relative;
+      padding: 14px;
+      display:grid;
+      align-content:space-between;
+      min-height: 260px;
+    }
+
+    .crest{
+      position:absolute;
+      inset:-1px;
+      opacity:.9;
+      pointer-events:none;
+    }
+
+    .facts{
+      position:relative;
+      z-index:1;
+      display:grid;
+      gap: 10px;
+    }
+
+    .fact{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      backdrop-filter: blur(10px);
+    }
+    .fact b{
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      letter-spacing:.02em;
+    }
+    .fact span{
+      color: var(--muted);
+      line-height:1.4;
+      font-size: 13.5px;
+    }
+    .tag{
+      flex:0 0 auto;
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      font-size: 11px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.25);
+      color: rgba(244,239,231,.85);
+    }
+
+    .section{
+      margin-top: 22px;
+    }
+
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 18px;
+      margin: 28px 0 14px;
+    }
+    .section-head h2{
+      margin:0;
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      font-size: clamp(20px, 2.4vw, 30px);
+      letter-spacing:-.02em;
+      line-height:1.1;
+    }
+    .section-head p{
+      margin:0;
+      color: var(--muted);
+      max-width: 66ch;
+      line-height:1.55;
+      font-size: 14px;
+    }
+
+    /* Timeline layout (no generic card grid) */
+    .timeline{
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025));
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+    }
+
+    .chapter{
+      display:grid;
+      grid-template-columns: 220px 1fr;
+      gap: 0;
+      border-top: 1px solid rgba(255,255,255,.10);
+    }
+    .chapter:first-child{ border-top:0; }
+
+    .chapter-side{
+      padding: 18px 16px;
+      background: rgba(0,0,0,.18);
+      border-right: 1px solid rgba(255,255,255,.10);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .chapter-side .num{
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      color: rgba(244,239,231,.7);
+    }
+    .chapter-side .when{
+      margin-top: 10px;
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing:-.02em;
+      font-size: 20px;
+      line-height:1.1;
+    }
+    .chapter-side .badge{
+      margin-top: 12px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: rgba(244,239,231,.88);
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      font-size: 11px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      user-select:none;
+    }
+
+    .chapter-main{
+      padding: 18px 16px;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 14px;
+      align-items:start;
+    }
+
+    .chapter-main h3{
+      margin: 0 0 8px;
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      font-size: 20px;
+      letter-spacing:-.02em;
+      line-height:1.15;
+    }
+    .chapter-main p{
+      margin:0;
+      color: var(--muted);
+      line-height:1.65;
+      font-size: 14.5px;
+    }
+
+    .evidence{
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      overflow:hidden;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .evidence .top{
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background: rgba(255,255,255,.03);
+    }
+    .evidence .top b{
+      font-family:"Unbounded", ui-sans-serif, system-ui, sans-serif;
+      font-size: 12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+    .evidence .top em{
+      font-style:normal;
+      color: rgba(244,239,231,.70);
+      font-size: 12px;
+      letter-spacing:.08em;
+    }
+    .evidence .viz{
+      height: 170px;
+      position:relative;
+      background:
+        radial-gradient(140px 90px at 20% 30%, rgba(255,59,48,.14), transparent 70%),
+        radial-gradient(160px 110px at 85% 35%, rgba(124,77,255,.12), transparent 72%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+    }
+    .evidence svg{ position:absolute; inset:0; width:100%; height:100%; }
+    .evidence .cap{
+      padding: 10px 12px 12px;
+      color: rgba(244,239,231,.72);
+      font-size: 13px;
+      line-height:1.45;
+    }
+
+    .note{
+      margin-top: 18px;
+      padding: 14px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: rgba(244,239,231,.78);
+      line-height:1.55;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    footer{
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: rgba(244,239,231,.70);
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px 16px;
+      align-items:center;
+      justify-content:space-between;
+      font-size: 13px;
+    }
+
+    /* Reveal */
+    .reveal{ opacity:0; transform: translateY(14px); filter: blur(2px); }
+    .reveal.in{ opacity:1; transform:none; filter:none; transition: opacity .7s ease, transform .7s ease, filter .7s ease; }
+
+    @media (max-width: 980px){
+      .hero-inner{ grid-template-columns: 1fr; }
+      .chapter{ grid-template-columns: 1fr; }
+      .chapter-side{ border-right:0; border-bottom: 1px solid rgba(255,255,255,.10); }
+      .chapter-main{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px){
+      .wrap{ width:min(var(--max), calc(100% - 28px)); }
+      nav{ justify-content:flex-start; }
+      .btn{ width:100%; justify-content:center; }
+      .pill{ width:auto; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .reveal{ opacity:1; transform:none; filter:none; }
+      .reveal.in{ transition:none; }
+      body::before{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="reveal">
+      <div class="brand">
+        <div class="sigil" aria-hidden="true"></div>
+        <div>
+          <h1>Chroniques d’André le Vaillant</h1>
+          <small>Récit héroïque — édition “ça s’est vraiment passé”</small>
+        </div>
+      </div>
+
+      <nav aria-label="Navigation">
+        <a class="pill" href="#chapitres">Chapitres</a>
+        <a class="pill" href="#preuves">Preuves</a>
+        <a class="pill" href="#notes">Notes</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero reveal" aria-label="Introduction">
+        <div class="hero-inner">
+          <div>
+            <div class="kicker"><span class="seal" aria-hidden="true"></span>Mythe urbain · dossier vivant</div>
+            <h2 class="title">
+              André <span class="outline">le Vaillant</span><br/>
+              et ses exploits <span class="outline">improbables</span>.
+            </h2>
+            <p class="lead">
+              Ici, on raconte les aventures du célèbre André le Vaillant : le sourcil fendu en deux,
+              le manteau rouge fluo qui terrorise les foules, le 10 km en 10 minutes, la montée à 2800 Elo,
+              et l’investissement de 10kk dans le Bitcoin en 2006.
+              <br><br>
+              <strong>Note :</strong> c’est une page narrative (humour / légende). À toi de décider si tu y crois.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#chapitres">
+                Lire les chapitres
+              </a>
+              <button class="btn btn-ghost" id="btnRandom" type="button">
+                Aller à un exploit au hasard
+              </button>
+            </div>
+          </div>
+
+          <aside class="hero-right" aria-label="Sommaire rapide">
+            <svg class="crest" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="c1" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="rgba(255,59,48,.10)"/>
+                  <stop offset="1" stop-color="rgba(247,201,72,.08)"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="800" height="520" fill="url(#c1)"/>
+              <path d="M60 420 C 190 260, 340 520, 460 350 S 650 240, 760 160" fill="none" stroke="rgba(244,239,231,.22)" stroke-width="2" stroke-dasharray="8 10"/>
+              <circle cx="660" cy="160" r="22" fill="rgba(124,77,255,.16)" stroke="rgba(244,239,231,.16)"/>
+              <circle cx="180" cy="300" r="30" fill="rgba(255,59,48,.12)" stroke="rgba(244,239,231,.14)"/>
+            </svg>
+
+            <div class="facts">
+              <div class="fact">
+                <div>
+                  <b>Sourcil</b><br/>
+                  <span>coupé en deux, mais intact moralement</span>
+                </div>
+                <div class="tag">CICATRICE</div>
+              </div>
+
+              <div class="fact">
+                <div>
+                  <b>Manteau rouge fluo</b><br/>
+                  <span>récupéré, puis craint sur plusieurs codes postaux</span>
+                </div>
+                <div class="tag">TERREUR</div>
+              </div>
+
+              <div class="fact">
+                <div>
+                  <b>10 km / 10 min</b><br/>
+                  <span>vitesse “non homologuée” mais racontée avec aplomb</span>
+                </div>
+                <div class="tag">SPRINT</div>
+              </div>
+
+              <div class="fact">
+                <div>
+                  <b>2800 Elo</b><br/>
+                  <span>ascension stratégique (et légèrement mystique)</span>
+                </div>
+                <div class="tag">ÉCHECS</div>
+              </div>
+
+              <div class="fact">
+                <div>
+                  <b>10kk Bitcoin (2006)</b><br/>
+                  <span>investissement avant l’invention (c’est ça le talent)</span>
+                </div>
+                <div class="tag">FUTUR</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="chapitres" aria-label="Chapitres">
+        <div class="section-head reveal">
+          <div>
+            <h2>Les cinq exploits fondateurs</h2>
+            <p>
+              Cinq chapitres, cinq preuves “présentables”, et une seule constante : André avance.
+              Parfois dans la gloire. Parfois dans le fluo.
+            </p>
+          </div>
+        </div>
+
+        <div class="timeline" role="list">
+          <!-- 1 -->
+          <article class="chapter reveal" role="listitem" id="sourcil">
+            <div class="chapter-side">
+              <div class="num">Chapitre I</div>
+              <div class="when">Le sourcil fendu</div>
+              <div class="badge">Incident · légende</div>
+            </div>
+            <div class="chapter-main">
+              <div>
+                <h3>Comment André s’est fait couper le sourcil en deux</h3>
+                <p>
+                  C’était une soirée banale — trop banale, justement. André, fidèle à son destin, a voulu
+                  ouvrir une porte “avec style”. La poignée, vexée, a décidé de lui rappeler qui commandait.
+                  Un mouvement trop sûr, un angle trop net : <strong>le sourcil s’est séparé en deux</strong>,
+                  comme une virgule dramatique dans la phrase de sa vie.
+                  <br><br>
+                  La rumeur dit qu’il n’a même pas cligné des yeux. Il a simplement déclaré :
+                  <em>« Ça fera un point d’exclamation en plus. »</em>
+                </p>
+              </div>
+
+              <aside class="evidence" aria-label="Preuve visuelle : sourcil">
+                <div class="top">
+                  <b>Pièce A · rapport</b>
+                  <em>“Cicatrice, donc crédibilité”</em>
+                </div>
+                <div class="viz">
+                  <svg viewBox="0 0 640 320" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="a1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="rgba(255,59,48,.20)"/>
+                        <stop offset="1" stop-color="rgba(247,201,72,.10)"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="640" height="320" fill="url(#a1)"/>
+                    <path d="M150 165 C 230 130, 310 130, 390 165" fill="none" stroke="rgba(244,239,231,.35)" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M270 152 L 300 180" stroke="rgba(255,59,48,.75)" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="300" cy="180" r="6" fill="rgba(255,59,48,.7)"/>
+                    <text x="28" y="40" fill="rgba(244,239,231,.72)" font-size="14" font-family="Unbounded" letter-spacing=".14em">SOURCIL / COUPE NETTE</text>
+                  </svg>
+                </div>
+                <div class="cap">Observation : fente propre, ego intact.</div>
+              </aside>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="chapter reveal" role="listitem" id="manteau">
+            <div class="chapter-side">
+              <div class="num">Chapitre II</div>
+              <div class="when">Le manteau rouge fluo</div>
+              <div class="badge">Artefact · peur</div>
+            </div>
+            <div class="chapter-main">
+              <div>
+                <h3>Comment il a récupéré un énorme manteau rouge fluo qui terrorise tout le monde</h3>
+                <p>
+                  Au fond d’une friperie oubliée, derrière un rideau qui sentait l’orage, André a trouvé
+                  <strong>le manteau</strong>. Immense. Rouge. Fluo. Trop fluo. Le vendeur n’a pas voulu le toucher :
+                  il a seulement murmuré “prenez-le” comme on remet une malédiction.
+                  <br><br>
+                  André l’a enfilé. La lumière a reculé. Les gens ont baissé le son de leur existence.
+                  Depuis, on raconte que quand le manteau apparaît au coin d’une rue, <em>les conversations deviennent polies</em>
+                  et les scooters respectent les passages piétons.
+                </p>
+              </div>
+
+              <aside class="evidence" aria-label="Preuve visuelle : manteau">
+                <div class="top">
+                  <b>Pièce B · artefact</b>
+                  <em>“Rouge fluo — niveau menace”</em>
+                </div>
+                <div class="viz">
+                  <svg viewBox="0 0 640 320" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="b1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="rgba(255,59,48,.34)"/>
+                        <stop offset="1" stop-color="rgba(124,77,255,.12)"/>
+                      </linearGradient>
+                      <filter id="glowB">
+                        <feGaussianBlur stdDeviation="6" result="b"/>
+                        <feMerge>
+                          <feMergeNode in="b"/>
+                          <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                      </filter>
+                    </defs>
+                    <rect x="0" y="0" width="640" height="320" fill="url(#b1)"/>
+                    <path d="M270 70 L 370 70 L 410 140 L 392 260 L 320 300 L 248 260 L 230 140 Z"
+                          fill="rgba(255,59,48,.95)" filter="url(#glowB)"/>
+                    <path d="M270 70 C 300 110, 340 110, 370 70" fill="none" stroke="rgba(244,239,231,.35)" stroke-width="3"/>
+                    <text x="28" y="40" fill="rgba(244,239,231,.78)" font-size="14" font-family="Unbounded" letter-spacing=".14em">MANTEAU / ROUGE FLUO</text>
+                    <text x="28" y="66" fill="rgba(244,239,231,.62)" font-size="12" font-family="Unbounded" letter-spacing=".12em">ATTENTION : RESPECT INSTANTANÉ</text>
+                  </svg>
+                </div>
+                <div class="cap">Effet secondaire : intimidation +42.</div>
+              </aside>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="chapter reveal" role="listitem" id="course">
+            <div class="chapter-side">
+              <div class="num">Chapitre III</div>
+              <div class="when">10 km / 10 min</div>
+              <div class="badge">Vitesse · mythe</div>
+            </div>
+            <div class="chapter-main">
+              <div>
+                <h3>Comment il a couru 10 km en 10 minutes</h3>
+                <p>
+                  Personne ne sait exactement pourquoi André a couru. Certains parlent d’un bus raté. D’autres d’un pari
+                  lancé trop fort. Mais le fait est là : <strong>10 km, 10 minutes</strong>.
+                  Pas une de plus. Pas une de moins. Une précision de métronome.
+                  <br><br>
+                  Les témoins jurent qu’il ne transpirait pas : il “brillait légèrement”, comme une idée rapide.
+                  Quand on lui a demandé son secret, André a répondu :
+                  <em>« J’ai juste raccourci la distance. »</em>
+                </p>
+              </div>
+
+              <aside class="evidence" aria-label="Preuve visuelle : course">
+                <div class="top">
+                  <b>Pièce C · chronométrage</b>
+                  <em>“Non homologué, mais classe”</em>
+                </div>
+                <div class="viz">
+                  <svg viewBox="0 0 640 320" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="c1v" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="rgba(102,255,209,.14)"/>
+                        <stop offset="1" stop-color="rgba(124,77,255,.12)"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="640" height="320" fill="url(#c1v)"/>
+                    <path d="M70 250 C 170 150, 260 290, 360 190 S 520 140, 590 90" fill="none" stroke="rgba(244,239,231,.32)" stroke-width="4" stroke-dasharray="10 10"/>
+                    <circle cx="590" cy="90" r="14" fill="rgba(255,59,48,.65)"/>
+                    <circle cx="70" cy="250" r="14" fill="rgba(247,201,72,.55)"/>
+                    <text x="28" y="42" fill="rgba(244,239,231,.78)" font-size="14" font-family="Unbounded" letter-spacing=".14em">10,00 KM</text>
+                    <text x="28" y="70" fill="rgba(244,239,231,.92)" font-size="28" font-family="Unbounded" font-weight="800" letter-spacing=".06em">00:10:00</text>
+                  </svg>
+                </div>
+                <div class="cap">Analyse : la route a essayé de suivre. Elle a perdu.</div>
+              </aside>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="chapter reveal" role="listitem" id="elo">
+            <div class="chapter-side">
+              <div class="num">Chapitre IV</div>
+              <div class="when">2800 Elo</div>
+              <div class="badge">Stratégie · froid</div>
+            </div>
+            <div class="chapter-main">
+              <div>
+                <h3>Comment il est passé à 2800 Elo</h3>
+                <p>
+                  André n’a pas “grind” : il a <strong>convaincu l’échiquier</strong>. Après une série de parties où les adversaires
+                  avaient l’air de jouer contre le futur, son Elo a grimpé jusqu’à <strong>2800</strong>.
+                  La communauté a parlé de talent. Les anciens ont parlé d’alignement cosmique.
+                  <br><br>
+                  Lui, il a simplement dit : <em>« J’ai arrêté d’attaquer. J’ai commencé à prévoir. »</em>
+                  Et quelque part, une tour a approuvé.
+                </p>
+              </div>
+
+              <aside class="evidence" aria-label="Preuve visuelle : Elo">
+                <div class="top">
+                  <b>Pièce D · courbe</b>
+                  <em>“Ascension propre”</em>
+                </div>
+                <div class="viz">
+                  <svg viewBox="0 0 640 320" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="d1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="rgba(138,160,255,.14)"/>
+                        <stop offset="1" stop-color="rgba(247,201,72,.10)"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="640" height="320" fill="url(#d1)"/>
+                    <path d="M80 250 L 560 250" stroke="rgba(244,239,231,.18)" stroke-width="2"/>
+                    <path d="M80 210 L 560 210" stroke="rgba(244,239,231,.12)" stroke-width="2"/>
+                    <path d="M80 170 L 560 170" stroke="rgba(244,239,231,.10)" stroke-width="2"/>
+                    <path d="M80 130 L 560 130" stroke="rgba(244,239,231,.08)" stroke-width="2"/>
+                    <path d="M100 240 C 170 238, 220 220, 280 210 S 390 170, 450 150 S 520 110, 560 90"
+                          fill="none" stroke="rgba(102,255,209,.55)" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="560" cy="90" r="10" fill="rgba(255,59,48,.65)"/>
+                    <text x="28" y="42" fill="rgba(244,239,231,.78)" font-size="14" font-family="Unbounded" letter-spacing=".14em">ELO</text>
+                    <text x="28" y="72" fill="rgba(244,239,231,.92)" font-size="30" font-family="Unbounded" font-weight="800">2800</text>
+                  </svg>
+                </div>
+                <div class="cap">Commentaire : “il ne joue pas, il écrit des conséquences”.</div>
+              </aside>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="chapter reveal" role="listitem" id="bitcoin">
+            <div class="chapter-side">
+              <div class="num">Chapitre V</div>
+              <div class="when">Bitcoin · 2006</div>
+              <div class="badge">Finance · futur</div>
+            </div>
+            <div class="chapter-main">
+              <div>
+                <h3>Comment il a investi 10kk dans le Bitcoin en 2006</h3>
+                <p>
+                  Là, même les sceptiques clignent des yeux. En <strong>2006</strong>, André a annoncé qu’il mettait
+                  <strong>10kk</strong> dans “un concept de monnaie numérique”. On lui a répondu : “ça n’existe pas”.
+                  Il a hoché la tête : <em>« Pas encore. »</em>
+                  <br><br>
+                  La légende raconte qu’il a envoyé l’argent à une adresse qui ressemblait à un poème
+                  aléatoire, puis qu’il est parti déjeuner comme si de rien n’était.
+                  Quand le monde a compris, André avait déjà compris depuis longtemps.
+                </p>
+              </div>
+
+              <aside class="evidence" aria-label="Preuve visuelle : Bitcoin">
+                <div class="top">
+                  <b>Pièce E · transaction</b>
+                  <em>“Anticipation illégale”</em>
+                </div>
+                <div class="viz">
+                  <svg viewBox="0 0 640 320" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="e1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="rgba(247,201,72,.14)"/>
+                        <stop offset="1" stop-color="rgba(102,255,209,.10)"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="640" height="320" fill="url(#e1)"/>
+                    <rect x="70" y="80" width="500" height="56" rx="16" fill="rgba(0,0,0,.25)" stroke="rgba(255,255,255,.12)"/>
+                    <text x="92" y="114" fill="rgba(244,239,231,.86)" font-size="16" font-family="Unbounded" letter-spacing=".10em">TX · 2006 · 10,000,000</text>
+                    <rect x="70" y="152" width="500" height="18" rx="9" fill="rgba(255,255,255,.06)"/>
+                    <rect x="70" y="182" width="420" height="18" rx="9" fill="rgba(255,255,255,.06)"/>
+                    <rect x="70" y="212" width="540" height="18" rx="9" fill="rgba(255,255,255,.06)"/>
+                    <circle cx="548" cy="108" r="14" fill="rgba(255,59,48,.65)"/>
+                    <text x="28" y="42" fill="rgba(244,239,231,.78)" font-size="14" font-family="Unbounded" letter-spacing=".14em">PREUVE :</text>
+                    <text x="28" y="70" fill="rgba(244,239,231,.60)" font-size="12" font-family="Unbounded" letter-spacing=".12em">“IL A INVESTI AVANT QUE ÇA EXISTE.”</text>
+                  </svg>
+                </div>
+                <div class="cap">Statut : “visionnaire” (ou sorcier, selon les sources).</div>
+              </aside>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="preuves" aria-label="Preuves et citations">
+        <div class="section-head reveal">
+          <div>
+            <h2>Extraits & “preuves” additionnelles</h2>
+            <p>
+              Pour renforcer l’atmosphère : citations apocryphes, notes de témoins, et indices esthétiques.
+              (Toujours en mode légende.)
+            </p>
+          </div>
+        </div>
+
+        <div class="note reveal">
+          <strong>Extrait de témoin anonyme :</strong>
+          « Quand André a mis le manteau rouge fluo, j’ai rangé mon ego et j’ai dit bonjour correctement. »
+          <br><br>
+          <strong>Annotation marginale :</strong>
+          Les archives confirment un phénomène : la simple présence d’André augmente la politesse ambiante.
+        </div>
+
+        <div class="note reveal">
+          <strong>Note d’atelier :</strong>
+          Le “10 km en 10 min” est classé dans la catégorie
+          <em>“performance mythologique”</em>. Tout commentaire sceptique doit être déposé en triple exemplaire,
+          puis perdu mystérieusement.
+        </div>
+      </section>
+
+      <section class="section" id="notes" aria-label="Notes finales">
+        <div class="section-head reveal">
+          <div>
+            <h2>Notes finales</h2>
+            <p>
+              Si tu veux, je peux ajouter : une page “Galerie des artefacts”, un générateur de citations d’André,
+              ou une section “Témoignages” à soumettre.
+            </p>
+          </div>
+        </div>
+
+        <div class="note reveal">
+          <strong>Clause de réalité :</strong> ce site raconte une histoire. Si tu veux le rendre plus “réaliste”,
+          dis-moi le ton (parodie totale, semi-sérieux, ou faux documentaire).
+        </div>
+      </section>
+    </main>
+
+    <footer class="reveal">
+      <div>© <span id="year"></span> — Chroniques d’André le Vaillant</div>
+      <div>Conçu comme un faux manuscrit moderne · sans images externes · accessible & responsive</div>
+    </footer>
+  </div>
+
+  <script>
+    const $ = (s, r=document) => r.querySelector(s);
+    const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.12 });
+
+    $$('.reveal').forEach(el => io.observe(el));
+    $('#year').textContent = new Date().getFullYear();
+
+    // Random chapter jump
+    const anchors = ['#sourcil', '#manteau', '#course', '#elo', '#bitcoin'];
+    $('#btnRandom').addEventListener('click', () => {
+      const a = anchors[Math.floor(Math.random()*anchors.length)];
+      const el = $(a);
+      if(el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+  </script>
+</body>
+</html>
